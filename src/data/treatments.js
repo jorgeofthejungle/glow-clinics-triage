@@ -5,7 +5,8 @@ export const TREATMENTS = {
     tagline: "Instant glass skin, zero downtime",
     category: "Hydration & Radiance",
     badge: "Ideal for Beginners & Immediate Events",
-    heroImage: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80",
+    heroImage: "/images/hydrafacial.jpg",
+    fallbackImage: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80",
     description:
       "A clinical-grade, 3-step hydradermabrasion treatment combining deep pore vacuum extraction, gentle glycolic exfoliation, and targeted vortex infusion of personalized peptides, antioxidants, and hyaluronic acid.",
     whyRecommend:
@@ -13,6 +14,8 @@ export const TREATMENTS = {
     duration: "45–60 mins",
     downtime: "0 hours (Zero downtime)",
     discomfort: "1 / 5 (Soothing & painless)",
+    discomfortLevel: 1,
+    downtimeLevel: 0,
     resultsOnset: "Instant glow immediately after treatment",
     longevity: "3 to 4 weeks of radiant skin",
     priceRange: "$225 – $295",
@@ -35,7 +38,8 @@ export const TREATMENTS = {
     tagline: "Natural wrinkle softening without the frozen look",
     category: "Expression Lines & Smoothing",
     badge: "Gold Standard for Dynamic Lines",
-    heroImage: "https://images.unsplash.com/photo-1512290900672-1f415b3c5eb2?auto=format&fit=crop&w=800&q=80",
+    heroImage: "/images/botox.jpg",
+    fallbackImage: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80",
     description:
       "Precision micro-injections administered by licensed medical practitioners that temporarily relax specific hyperactive facial muscle contractions, smoothing existing expression lines and preventing deeper dermal creases.",
     whyRecommend:
@@ -43,6 +47,8 @@ export const TREATMENTS = {
     duration: "20–30 mins",
     downtime: "Under 2 hours (tiny pinpoint bumps disappear quickly)",
     discomfort: "2 / 5 (Quick pinch, topical numbing or ice applied)",
+    discomfortLevel: 2,
+    downtimeLevel: 1,
     resultsOnset: "Softening starts day 3–5; full peak results at day 14",
     longevity: "3 to 4 months",
     priceRange: "$14 / unit (Avg. $280 – $520)",
@@ -65,7 +71,8 @@ export const TREATMENTS = {
     tagline: "Deep subdermal collagen remodeling & tightening",
     category: "Texture, Scars & Tightening",
     badge: "Maximum Structural Transformation",
-    heroImage: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
+    heroImage: "/images/morpheus8.jpg",
+    fallbackImage: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
     description:
       "A breakthrough medical device combining medical-grade microneedling with radiofrequency energy that penetrates up to 4mm deep into the dermis and adipose layer to stimulate unprecedented collagen and elastin synthesis.",
     whyRecommend:
@@ -73,6 +80,8 @@ export const TREATMENTS = {
     duration: "75–90 mins (includes 45 min topical numbing)",
     downtime: "2 to 3 days (Mild sunburn pinkness & microscopic dotting)",
     discomfort: "3.5 / 5 (Fully managed with clinical topical numbing cream)",
+    discomfortLevel: 3.5,
+    downtimeLevel: 3,
     resultsOnset: "Collagen remodeling starts week 3; peaks between months 2 and 3",
     longevity: "12 to 18+ months",
     priceRange: "$850 – $1,150 / session",

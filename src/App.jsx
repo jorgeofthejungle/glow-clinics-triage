@@ -7,8 +7,9 @@ import ResultsView from "./components/ResultsView";
 import BookingModal from "./components/BookingModal";
 import SalesStaffDrawer from "./components/SalesStaffDrawer";
 import EvaluatorNotesModal from "./components/EvaluatorNotesModal";
+import ComparisonModal from "./components/ComparisonModal";
 import { evaluateTriage } from "./services/triageEngine";
-import { Sparkles, MapPin, Phone, ShieldCheck, Heart } from "lucide-react";
+import { Sparkles, MapPin, Phone, ShieldCheck, Heart, Columns3 } from "lucide-react";
 
 export default function App() {
   const [viewState, setViewState] = useState("hero"); // 'hero' | 'wizard' | 'analyzing' | 'results'
@@ -31,11 +32,18 @@ export default function App() {
   const [selectedBookingTreatment, setSelectedBookingTreatment] = useState(null);
   const [isStaffDrawerOpen, setIsStaffDrawerOpen] = useState(false);
   const [isEvaluatorModalOpen, setIsEvaluatorModalOpen] = useState(false);
+  const [isComparisonOpen, setIsComparisonOpen] = useState(false);
 
   // Handlers
   const handleStartTriage = () => {
     setViewState("wizard");
     setCurrentStepIndex(0);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleSelectPersona = (presetAnswers) => {
+    setAnswers(presetAnswers);
+    setViewState("analyzing");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -106,7 +114,11 @@ export default function App() {
       {/* Main Content Area */}
       <main className="flex-1">
         {viewState === "hero" && (
-          <Hero onStartTriage={handleStartTriage} />
+          <Hero 
+            onStartTriage={handleStartTriage}
+            onSelectPersona={handleSelectPersona}
+            onOpenComparison={() => setIsComparisonOpen(true)}
+          />
         )}
 
         {viewState === "wizard" && (
@@ -129,6 +141,7 @@ export default function App() {
             result={triageResult}
             onBookTreatment={handleBookTreatment}
             onViewStaffBrief={() => setIsStaffDrawerOpen(true)}
+            onOpenComparison={() => setIsComparisonOpen(true)}
             onRetake={handleReset}
           />
         )}
@@ -155,8 +168,15 @@ export default function App() {
         onClose={() => setIsEvaluatorModalOpen(false)}
       />
 
+      {/* Side-by-Side Treatment Comparison Matrix Modal */}
+      <ComparisonModal
+        isOpen={isComparisonOpen}
+        onClose={() => setIsComparisonOpen(false)}
+        onSelectTreatment={handleBookTreatment}
+      />
+
       {/* Luxury Footer */}
-      <footer className="bg-white border-t border-glow-border py-12 px-4 sm:px-6 mt-16">
+      <footer className="bg-white border-t border-glow-border py-12 px-4 sm:px-6 mt-16 print:hidden">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           
           <div>
@@ -165,7 +185,7 @@ export default function App() {
                 GLOW CLINICS
               </span>
               <span className="text-[10px] bg-glow-sand/70 text-glow-charcoal px-2 py-0.5 rounded-full font-medium">
-                Prototype v1.0
+                Prototype v1.1
               </span>
             </div>
             <p className="text-xs text-glow-muted max-w-sm">
@@ -175,6 +195,14 @@ export default function App() {
 
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-glow-muted">
             <button
+              onClick={() => setIsComparisonOpen(true)}
+              className="text-glow-charcoal hover:text-glow-goldDark font-semibold flex items-center gap-1"
+            >
+              <Columns3 className="w-3.5 h-3.5 text-glow-goldDark" />
+              <span>Comparison Matrix</span>
+            </button>
+            <span>•</span>
+            <button
               onClick={() => setIsEvaluatorModalOpen(true)}
               className="text-glow-goldDark hover:underline font-semibold"
             >
@@ -182,10 +210,8 @@ export default function App() {
             </button>
             <span>•</span>
             <span className="flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-glow-sage" /> HIPAA-Compliant Architecture Concept
+              <ShieldCheck className="w-3.5 h-3.5 text-glow-sage" /> HIPAA-Compliant Concept
             </span>
-            <span>•</span>
-            <span>Netlify Ready Build</span>
           </div>
 
         </div>

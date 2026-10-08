@@ -12,13 +12,16 @@ import {
   Info,
   DollarSign,
   HeartHandshake,
-  Activity
+  Activity,
+  Printer,
+  Columns3
 } from "lucide-react";
 
 export default function ResultsView({ 
   result, 
   onBookTreatment, 
   onViewStaffBrief, 
+  onOpenComparison,
   onRetake 
 }) {
   const { 
@@ -29,6 +32,10 @@ export default function ResultsView({
     clinicalFlags,
     personalizedRationale 
   } = result;
+
+  const handlePrint = () => {
+    window.print();
+  };
 
   return (
     <div className="max-w-4xl mx-auto py-8 sm:py-12 px-4 sm:px-6 animate-fade-in">
@@ -54,6 +61,15 @@ export default function ResultsView({
               {matchConfidence}% Score
             </span>
           </div>
+          
+          <button
+            onClick={handlePrint}
+            className="p-2.5 rounded-full border border-glow-border bg-white text-glow-muted hover:text-glow-charcoal hover:bg-glow-sand/30 transition-colors shadow-sm hidden sm:inline-flex"
+            title="Print or save treatment plan"
+          >
+            <Printer className="w-4 h-4" />
+          </button>
+
           <button
             onClick={onRetake}
             className="p-2.5 rounded-full border border-glow-border bg-white text-glow-muted hover:text-glow-charcoal hover:bg-glow-sand/30 transition-colors shadow-sm"
@@ -101,10 +117,13 @@ export default function ResultsView({
             
             {/* Visual Column */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden aspect-[4/3] relative shadow-sm border border-glow-border">
+              <div className="rounded-2xl overflow-hidden aspect-[4/3] relative shadow-sm border border-glow-border bg-glow-sand/20">
                 <img 
                   src={primaryTreatment.heroImage} 
                   alt={primaryTreatment.name} 
+                  onError={(e) => {
+                    e.target.src = primaryTreatment.fallbackImage || "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80";
+                  }}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -115,7 +134,7 @@ export default function ResultsView({
                 </div>
               </div>
 
-              {/* Quick Specs Grid */}
+              {/* Quick Specs Grid with Visual Meters */}
               <div className="grid grid-cols-2 gap-3 mt-4">
                 <div className="p-3 rounded-xl bg-glow-sand/20 border border-glow-border text-left">
                   <div className="flex items-center gap-1.5 text-glow-muted text-[11px] uppercase font-semibold mb-1">
@@ -236,6 +255,16 @@ export default function ResultsView({
                   <UserCheck className="w-4 h-4 text-glow-sage" />
                   <span className="hidden sm:inline">Sales Rep Brief</span>
                 </button>
+
+                {onOpenComparison && (
+                  <button
+                    onClick={onOpenComparison}
+                    className="p-4 rounded-full border border-glow-border bg-white text-xs font-semibold text-glow-charcoal hover:bg-glow-sand/40 transition-colors flex items-center justify-center"
+                    title="Compare all 3 modalities side-by-side"
+                  >
+                    <Columns3 className="w-4 h-4 text-glow-goldDark" />
+                  </button>
+                )}
               </div>
 
             </div>
