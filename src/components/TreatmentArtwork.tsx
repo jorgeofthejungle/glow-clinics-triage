@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { TreatmentId } from '../engine/types';
 
 interface TreatmentArtworkProps {
@@ -5,7 +6,28 @@ interface TreatmentArtworkProps {
   className?: string;
 }
 
-export function TreatmentArtwork({ treatmentId, className = '' }: TreatmentArtworkProps) {
+const TREATMENT_PHOTOS: Record<TreatmentId, { src: string; alt: string }> = {
+  hydrafacial: {
+    src: '/images/hydrafacial.jpg',
+    alt: 'HydraFacial Deluxe clinical hydration treatment',
+  },
+  botox: {
+    src: '/images/botox.jpg',
+    alt: 'Precision Neuromodulators aesthetic consultation',
+  },
+  morpheus8: {
+    src: '/images/morpheus8.jpg',
+    alt: 'Morpheus8 RF Microneedling skin remodeling treatment',
+  },
+};
+
+function FallbackSvg({
+  treatmentId,
+  className,
+}: {
+  treatmentId: TreatmentId;
+  className: string;
+}) {
   if (treatmentId === 'hydrafacial') {
     return (
       <div
@@ -23,22 +45,6 @@ export function TreatmentArtwork({ treatmentId, className = '' }: TreatmentArtwo
           <rect width="400" height="260" fill="url(#hfGlow)" />
           <circle cx="290" cy="85" r="78" fill="#FFFFFF" fillOpacity="0.45" />
           <circle cx="290" cy="85" r="52" stroke="#C5A880" strokeWidth="1.5" fill="none" />
-          <circle cx="130" cy="180" r="92" fill="#4A6B5D" fillOpacity="0.08" />
-          <path
-            d="M40 190 Q140 120 245 155 T380 110"
-            stroke="#8C6B43"
-            strokeWidth="1.5"
-            strokeOpacity="0.55"
-            fill="none"
-          />
-          <path
-            d="M25 215 Q155 155 260 182 T390 142"
-            stroke="#4A6B5D"
-            strokeWidth="1.2"
-            strokeOpacity="0.45"
-            fill="none"
-          />
-          <circle cx="290" cy="85" r="8" fill="#8C6B43" fillOpacity="0.65" />
         </svg>
       </div>
     );
@@ -51,31 +57,17 @@ export function TreatmentArtwork({ treatmentId, className = '' }: TreatmentArtwo
         aria-hidden="true"
       >
         <svg viewBox="0 0 400 260" className="w-full h-full object-cover">
-          <defs>
-            <linearGradient id="bxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#C5A880" stopOpacity="0.3" />
-            </linearGradient>
-          </defs>
-          <rect width="400" height="260" fill="url(#bxGrad)" />
-          <path
-            d="M80 220 C120 120, 230 60, 340 45"
-            stroke="#1A1816"
-            strokeWidth="1.4"
-            strokeOpacity="0.22"
-            fill="none"
+          <rect width="400" height="260" fill="#F5EFE6" />
+          <circle
+            cx="235"
+            cy="96"
+            r="36"
+            stroke="#C5A880"
+            strokeWidth="1.2"
+            fill="#FFFFFF"
+            fillOpacity="0.45"
           />
-          <path
-            d="M95 235 C140 140, 245 85, 355 72"
-            stroke="#8C6B43"
-            strokeWidth="1.5"
-            strokeOpacity="0.55"
-            fill="none"
-          />
-          <circle cx="235" cy="96" r="36" stroke="#C5A880" strokeWidth="1.2" fill="#FFFFFF" fillOpacity="0.45" />
           <circle cx="235" cy="96" r="4.5" fill="#1A1816" fillOpacity="0.7" />
-          <circle cx="272" cy="74" r="3.5" fill="#8C6B43" />
-          <circle cx="195" cy="128" r="3.5" fill="#8C6B43" />
         </svg>
       </div>
     );
@@ -87,25 +79,7 @@ export function TreatmentArtwork({ treatmentId, className = '' }: TreatmentArtwo
       aria-hidden="true"
     >
       <svg viewBox="0 0 400 260" className="w-full h-full object-cover">
-        <defs>
-          <radialGradient id="rfGlow" cx="70%" cy="30%" r="65%">
-            <stop offset="0%" stopColor="#C5A880" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#1A1816" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="400" height="260" fill="url(#rfGlow)" />
-        {[0, 1, 2, 3, 4].map((row) =>
-          [0, 1, 2, 3, 4, 5, 6].map((col) => (
-            <circle
-              key={`${row}-${col}`}
-              cx={170 + col * 28}
-              cy={58 + row * 28}
-              r={row === 2 && col === 3 ? 4 : 2.2}
-              fill="#C5A880"
-              fillOpacity={0.25 + (row + col) * 0.05}
-            />
-          ))
-        )}
+        <rect width="400" height="260" fill="#23201D" />
         <rect
           x="150"
           y="38"
@@ -118,6 +92,30 @@ export function TreatmentArtwork({ treatmentId, className = '' }: TreatmentArtwo
           fill="none"
         />
       </svg>
+    </div>
+  );
+}
+
+export function TreatmentArtwork({ treatmentId, className = '' }: TreatmentArtworkProps) {
+  const [failed, setFailed] = useState(false);
+  const photo = TREATMENT_PHOTOS[treatmentId];
+
+  if (failed) {
+    return <FallbackSvg treatmentId={treatmentId} className={className} />;
+  }
+
+  return (
+    <div className={`relative overflow-hidden bg-glow-sand/30 ${className}`}>
+      <img
+        src={photo.src}
+        alt={photo.alt}
+        onError={() => setFailed(true)}
+        className="w-full h-full object-cover"
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none"
+        aria-hidden="true"
+      />
     </div>
   );
 }
