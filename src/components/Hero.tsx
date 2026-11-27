@@ -4,10 +4,10 @@ import { TreatmentArtwork } from './TreatmentArtwork';
 
 interface HeroProps {
   onStartTriage: () => void;
-  onOpenSalesConsole: () => void;
+  onExploreTreatments: () => void;
 }
 
-export function Hero({ onStartTriage, onOpenSalesConsole }: HeroProps) {
+export function Hero({ onStartTriage, onExploreTreatments }: HeroProps) {
   const treatments = Object.values(TREATMENT_CATALOG);
 
   return (
@@ -16,22 +16,22 @@ export function Hero({ onStartTriage, onOpenSalesConsole }: HeroProps) {
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-glow-border shadow-sm mb-6 sm:mb-8">
           <span className="flex h-2 w-2 rounded-full bg-glow-sage" />
           <span className="text-[11px] uppercase tracking-widest font-semibold text-glow-charcoal">
-            Deterministic Clinical Pre-Consultation
+            Complimentary Pre-Consultation Assessment
           </span>
         </div>
 
         <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-glow-charcoal font-medium tracking-tight leading-[1.15] mb-6">
-          Find the right treatment{' '}
+          Find the exact treatment{' '}
           <br className="hidden sm:inline" />
           <span className="italic font-normal text-glow-goldDark">
-            matched to your skin &amp; calendar.
+            crafted for your skin &amp; schedule.
           </span>
         </h1>
 
         <p className="text-base sm:text-lg text-glow-muted max-w-2xl mx-auto font-light leading-relaxed mb-8">
-          Answer 6 structured clinical questions in under a minute. Every recommendation follows
-          strict medical safety rules with zero guesswork, and prepares a complete pre-call brief
-          for your specialist.
+          Skip the guesswork before your appointment. Answer 6 quick questions about your skin
+          goals, upcoming events, and comfort level to receive a personalized, physician-guided
+          treatment plan.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-14">
@@ -40,15 +40,15 @@ export function Hero({ onStartTriage, onOpenSalesConsole }: HeroProps) {
             onClick={onStartTriage}
             className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-glow-charcoal text-white text-sm font-semibold hover:bg-glow-goldDark transition-all duration-300 shadow-luxury hover:shadow-luxury-hover flex items-center justify-center gap-2 group"
           >
-            <span>Start 60-Second Clinical Pre-Screen</span>
+            <span>Start 60-Second Assessment</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </button>
           <button
             type="button"
-            onClick={onOpenSalesConsole}
+            onClick={onExploreTreatments}
             className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white border border-glow-border text-glow-charcoal text-sm font-medium hover:border-glow-gold hover:bg-glow-goldLight/30 transition-colors"
           >
-            Inspect Agency Sales Console
+            Explore Treatments
           </button>
         </div>
 
@@ -58,11 +58,11 @@ export function Hero({ onStartTriage, onOpenSalesConsole }: HeroProps) {
               <Clock className="w-5 h-5 text-glow-goldDark" />
             </div>
             <h2 className="font-serif text-base font-semibold text-glow-charcoal mb-1">
-              Event &amp; Downtime Safety
+              Matched to Your Calendar
             </h2>
             <p className="text-xs text-glow-muted leading-relaxed">
-              Imminent weddings or shoots automatically filter out treatments that risk redness,
-              peeling, or delayed settlement.
+              Have a wedding or photo date coming up? We never suggest treatments that risk redness
+              or peeling before your event.
             </p>
           </div>
 
@@ -71,11 +71,11 @@ export function Hero({ onStartTriage, onOpenSalesConsole }: HeroProps) {
               <ShieldCheck className="w-5 h-5 text-glow-sage" />
             </div>
             <h2 className="font-serif text-base font-semibold text-glow-charcoal mb-1">
-              Rule-Based Contraindications
+              Medically Screened First
             </h2>
             <p className="text-xs text-glow-muted leading-relaxed">
-              Pregnancy, implanted electronics, isotretinoin, and active lesions are gated by
-              auditable rules that never hallucinate.
+              Every recommendation respects clinical safety guidelines, sensitivities, and recovery
+              comfort from the start.
             </p>
           </div>
 
@@ -84,27 +84,27 @@ export function Hero({ onStartTriage, onOpenSalesConsole }: HeroProps) {
               <CalendarCheck2 className="w-5 h-5 text-glow-goldDark" />
             </div>
             <h2 className="font-serif text-base font-semibold text-glow-charcoal mb-1">
-              Zero Repetitive Intake
+              Prepared for Your Visit
             </h2>
             <p className="text-xs text-glow-muted leading-relaxed">
-              Your specialist receives your goals, safety flags, and timeline before the call so
-              your conversation starts with solutions.
+              Your specialist reviews your preferences ahead of time so your consultation focuses
+              directly on your results.
             </p>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-glow-border text-left">
+        <div id="treatments" className="pt-8 border-t border-glow-border text-left scroll-mt-20">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
             <div>
               <span className="text-xs uppercase tracking-widest text-glow-goldDark font-semibold">
-                Core Clinical Menu
+                Clinical Treatment Menu
               </span>
               <h2 className="font-serif text-xl sm:text-2xl text-glow-charcoal font-medium mt-1">
-                Three Physician-Supervised Modalities
+                Our Signature Medical Aesthetics Services
               </h2>
             </div>
             <p className="text-xs text-glow-muted max-w-xs">
-              Each protocol carries explicit recovery, timeline, and medical eligibility rules.
+              Curated by Glow Clinics medical directors for visible, natural-looking results.
             </p>
           </div>
 

@@ -1,12 +1,12 @@
-import { BookOpen, BriefcaseMedical, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowLeft, BookOpen, RotateCcw, Sparkles } from 'lucide-react';
 
 export type ActiveWorkspaceView = 'client' | 'sales';
 
 interface HeaderProps {
   activeView: ActiveWorkspaceView;
-  onSwitchView: (view: ActiveWorkspaceView) => void;
-  leadCount: number;
-  newLeadCount: number;
+  onNavigateClient: () => void;
+  onStartAssessment: () => void;
+  onExploreTreatments: () => void;
   showReset: boolean;
   onReset: () => void;
   onOpenArchitecture: () => void;
@@ -14,9 +14,9 @@ interface HeaderProps {
 
 export function Header({
   activeView,
-  onSwitchView,
-  leadCount,
-  newLeadCount,
+  onNavigateClient,
+  onStartAssessment,
+  onExploreTreatments,
   showReset,
   onReset,
   onOpenArchitecture,
@@ -27,7 +27,7 @@ export function Header({
         <button
           type="button"
           onClick={() => {
-            onSwitchView('client');
+            onNavigateClient();
             onReset();
           }}
           className="flex items-center gap-2.5 text-left group"
@@ -40,71 +40,61 @@ export function Header({
               GLOW CLINICS
             </span>
             <span className="text-[10px] uppercase tracking-wider text-glow-muted font-medium">
-              Clinical Triage & Sales Handoff
+              {activeView === 'sales' ? 'Clinic Staff Portal' : 'Aesthetic Medicine'}
             </span>
           </div>
         </button>
 
-        <nav className="flex items-center gap-2" aria-label="Workspace mode">
-          <div className="inline-flex rounded-full bg-white border border-glow-border p-1 shadow-xs">
+        {activeView === 'sales' ? (
+          <nav className="flex items-center gap-2" aria-label="Staff navigation">
             <button
               type="button"
-              onClick={() => onSwitchView('client')}
-              className={`flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                activeView === 'client'
-                  ? 'bg-glow-charcoal text-white shadow-sm'
-                  : 'text-glow-muted hover:text-glow-charcoal'
-              }`}
+              onClick={onOpenArchitecture}
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-glow-border bg-white text-xs font-medium text-glow-muted hover:text-glow-charcoal hover:border-glow-gold transition-colors"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Client Intake</span>
+              <BookOpen className="w-3.5 h-3.5 text-glow-goldDark" />
+              <span>Rule Architecture</span>
             </button>
             <button
               type="button"
-              onClick={() => onSwitchView('sales')}
-              className={`flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                activeView === 'sales'
-                  ? 'bg-glow-charcoal text-white shadow-sm'
-                  : 'text-glow-muted hover:text-glow-charcoal'
-              }`}
+              onClick={onNavigateClient}
+              className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-glow-charcoal text-white text-xs font-semibold hover:bg-glow-goldDark transition-colors"
             >
-              <BriefcaseMedical className="w-3.5 h-3.5" />
-              <span>Sales Console</span>
-              <span
-                className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
-                  activeView === 'sales'
-                    ? 'bg-glow-gold text-glow-charcoal'
-                    : newLeadCount > 0
-                      ? 'bg-glow-sageLight text-glow-sage'
-                      : 'bg-glow-sand/60 text-glow-charcoal'
-                }`}
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Return to Client Site</span>
+            </button>
+          </nav>
+        ) : (
+          <nav className="flex items-center gap-2 sm:gap-3" aria-label="Client navigation">
+            <button
+              type="button"
+              onClick={onExploreTreatments}
+              className="hidden sm:inline-flex px-3 py-1.5 text-xs font-medium text-glow-muted hover:text-glow-charcoal transition-colors"
+            >
+              Treatments
+            </button>
+
+            {showReset ? (
+              <button
+                type="button"
+                onClick={onReset}
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-glow-border bg-white text-xs font-medium text-glow-muted hover:text-glow-charcoal hover:bg-glow-sand/30 transition-colors"
               >
-                {leadCount}
-              </span>
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={onOpenArchitecture}
-            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-glow-border bg-white text-xs font-medium text-glow-muted hover:text-glow-charcoal hover:border-glow-gold transition-colors"
-          >
-            <BookOpen className="w-3.5 h-3.5 text-glow-goldDark" />
-            <span>How Rules Work</span>
-          </button>
-
-          {showReset && activeView === 'client' && (
-            <button
-              type="button"
-              onClick={onReset}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-full border border-glow-border bg-white text-xs font-medium text-glow-muted hover:text-glow-charcoal hover:bg-glow-sand/30 transition-colors"
-              title="Start assessment over"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Reset</span>
-            </button>
-          )}
-        </nav>
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Start Over</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onStartAssessment}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-glow-charcoal text-white text-xs font-semibold hover:bg-glow-goldDark transition-colors shadow-sm"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-glow-gold" />
+                <span>Start Assessment</span>
+              </button>
+            )}
+          </nav>
+        )}
       </div>
     </header>
   );

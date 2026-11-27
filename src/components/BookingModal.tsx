@@ -10,7 +10,6 @@ interface BookingModalProps {
   input: TriageInput;
   result: TriageResult;
   onCreateLead: (lead: LeadRecord) => void;
-  onOpenSalesConsole: () => void;
 }
 
 export function BookingModal({
@@ -19,7 +18,6 @@ export function BookingModal({
   input,
   result,
   onCreateLead,
-  onOpenSalesConsole,
 }: BookingModalProps) {
   const upcomingDates = useMemo(() => getUpcomingClinicDates(), []);
   const [selectedDateIso, setSelectedDateIso] = useState(upcomingDates[0]?.isoDate ?? '');
@@ -84,7 +82,7 @@ export function BookingModal({
                 Reserve Your 15-Minute Consultation
               </h2>
               <p className="text-xs sm:text-sm text-glow-muted mt-1">
-                Pre-matched plan: <strong className="text-glow-charcoal">{titleLabel}</strong>
+                Selected Plan: <strong className="text-glow-charcoal">{titleLabel}</strong>
               </p>
             </div>
 
@@ -138,7 +136,7 @@ export function BookingModal({
 
               <div className="space-y-3 pt-2 border-t border-glow-border">
                 <span className="block text-xs uppercase tracking-wider font-semibold text-glow-muted">
-                  3. Contact Details
+                  3. Your Contact Details
                 </span>
                 <input
                   type="text"
@@ -174,7 +172,7 @@ export function BookingModal({
                     className="w-4 h-4 rounded border-glow-border text-glow-goldDark"
                   />
                   <span className="text-xs text-glow-charcoal font-medium">
-                    Send my completed clinical pre-screen directly to my specialist
+                    Share my completed assessment with my specialist prior to the call
                   </span>
                 </label>
               </div>
@@ -183,7 +181,7 @@ export function BookingModal({
                 type="submit"
                 className="w-full py-3.5 rounded-full bg-glow-charcoal text-white text-xs sm:text-sm font-semibold hover:bg-glow-goldDark transition-colors shadow-luxury"
               >
-                Confirm Consultation &amp; Generate Sales Brief
+                Confirm Consultation
               </button>
             </form>
           </div>
@@ -194,24 +192,24 @@ export function BookingModal({
             </div>
             <div>
               <h2 className="font-serif text-2xl font-semibold text-glow-charcoal mb-1">
-                Consultation Brief Queued
+                Consultation Requested
               </h2>
               <p className="text-xs sm:text-sm text-glow-muted">
-                Reserved for <strong>{confirmedLead.clientName}</strong> on{' '}
+                We have reserved your request for <strong>{confirmedLead.clientName}</strong> on{' '}
                 <strong>{confirmedLead.appointmentDate}</strong> at{' '}
                 <strong>{confirmedLead.appointmentTime}</strong>.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-glow-bg border border-glow-border text-left text-xs space-y-1.5">
+            <div className="p-4 rounded-2xl bg-glow-bg border border-glow-border text-left text-xs space-y-1">
               <div className="font-semibold text-glow-charcoal">
-                Included in Sales Handoff Console:
+                Your Consultation Summary
               </div>
               <p className="text-glow-muted">
-                Matched Plan: {confirmedLead.result.salesBrief.primaryRecommended}
+                Treatment Focus: {confirmedLead.result.salesBrief.primaryRecommended}
               </p>
               <p className="text-glow-muted">
-                Rules Audited: {confirmedLead.result.salesBrief.ruleIdsFired.join(', ')}
+                Confirmation sent to {confirmedLead.clientEmail}
               </p>
             </div>
 
@@ -222,17 +220,14 @@ export function BookingModal({
                 className="flex-1 py-3 px-4 rounded-full border border-glow-border bg-white text-xs font-semibold text-glow-charcoal hover:border-glow-gold flex items-center justify-center gap-2"
               >
                 <CalendarPlus className="w-4 h-4 text-glow-goldDark" />
-                <span>Download Calendar Invite (.ics)</span>
+                <span>Add to Calendar (.ics)</span>
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  handleClose();
-                  onOpenSalesConsole();
-                }}
+                onClick={handleClose}
                 className="flex-1 py-3 px-4 rounded-full bg-glow-charcoal text-white text-xs font-semibold hover:bg-glow-goldDark"
               >
-                Inspect in Sales Console
+                Done
               </button>
             </div>
           </div>

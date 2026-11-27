@@ -23,8 +23,14 @@ const DEFAULT_INPUT: TriageInput = {
   personalNotes: '',
 };
 
+function viewFromPath(pathname: string): ActiveWorkspaceView {
+  return pathname.startsWith('/staff') ? 'sales' : 'client';
+}
+
 export function App() {
-  const [activeView, setActiveView] = useState<ActiveWorkspaceView>('client');
+  const [activeView, setActiveView] = useState<ActiveWorkspaceView>(() =>
+    typeof window !== 'undefined' ? viewFromPath(window.location.pathname) : 'client'
+  );
   const [clientStage, setClientStage] = useState<ClientStage>('hero');
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<TriageInput>(DEFAULT_INPUT);
@@ -36,22 +42,54 @@ export function App() {
 
   useEffect(() => {
     const restored = decodeTriageInputFromSearch(window.location.search);
-    if (restored) {
+    if (restored && viewFromPath(window.location.pathname) === 'client') {
       setAnswers(restored);
       setResult(evaluateTriage(restored));
       setClientStage('results');
     }
   }, []);
 
+  useEffect(() => {
+    const onPopState = () => {
+      setActiveView(viewFromPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigateToClient = (nextStage?: ClientStage) => {
+    if (window.location.pathname.startsWith('/staff')) {
+      window.history.pushState({}, '', '/');
+    }
+    setActiveView('client');
+    if (nextStage) {
+      setClientStage(nextStage);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToStaff = () => {
+    if (!window.location.pathname.startsWith('/staff')) {
+      window.history.pushState({}, '', '/staff');
+    }
+    setActiveView('sales');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleUpdateAnswers = (patch: Partial<TriageInput>) => {
     setAnswers((prev) => ({ ...prev, ...patch }));
   };
 
-  const handleLoadPreset = (presetInput: TriageInput) => {
-    setAnswers(presetInput);
-    setResult(evaluateTriage(presetInput));
-    setClientStage('results');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleStartAssessment = () => {
+    setStepIndex(0);
+    navigateToClient('wizard');
+  };
+
+  const handleExploreTreatments = () => {
+    navigateToClient('hero');
+    setTimeout(() => {
+      document.getElementById('treatments')?.scrollIntoView({ behavior: 'smooth' });
+    }, 50);
   };
 
   const handleSubmitWizard = () => {
@@ -66,16 +104,17 @@ export function App() {
     setResult(null);
     setStepIndex(0);
     setClientStage('hero');
-    if (window.location.search) {
-      window.history.replaceState({}, '', window.location.pathname);
+    if (window.location.search || window.location.pathname.startsWith('/staff')) {
+      window.history.replaceState({}, '', '/');
     }
+    setActiveView('client');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleCopyShareLink = async () => {
     const query = encodeTriageInputToQuery(answers);
-    const fullUrl = `${window.location.origin}${window.location.pathname}${query}`;
-    window.history.replaceState({}, '', `${window.location.pathname}${query}`);
+    const fullUrl = `${window.location.origin}/${query}`;
+    window.history.replaceState({}, '', `/${query}`);
     await navigator.clipboard.writeText(fullUrl);
     setShareCopied(true);
     setTimeout(() => setShareCopied(false), 2000);
@@ -93,15 +132,13 @@ export function App() {
     setLeads(resetDemoLeads());
   };
 
-  const newLeadCount = leads.filter((l) => l.status === 'new').length;
-
   return (
     <div className="min-h-screen bg-glow-bg flex flex-col font-sans">
       <Header
         activeView={activeView}
-        onSwitchView={setActiveView}
-        leadCount={leads.length}
-        newLeadCount={newLeadCount}
+        onNavigateClient={() => navigateToClient('hero')}
+        onStartAssessment={handleStartAssessment}
+        onExploreTreatments={handleExploreTreatments}
         showReset={clientStage !== 'hero'}
         onReset={handleReset}
         onOpenArchitecture={() => setArchitectureOpen(true)}
@@ -118,12 +155,8 @@ export function App() {
           <>
             {clientStage === 'hero' && (
               <Hero
-                onStartTriage={() => {
-                  setStepIndex(0);
-                  setClientStage('wizard');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                onOpenSalesConsole={() => setActiveView('sales')}
+                onStartTriage={handleStartAssessment}
+                onExploreTreatments={handleExploreTreatments}
               />
             )}
 
@@ -132,7 +165,6 @@ export function App() {
                 currentStepIndex={stepIndex}
                 answers={answers}
                 onUpdateAnswers={handleUpdateAnswers}
-                onLoadPreset={handleLoadPreset}
                 onNext={() => {
                   setStepIndex((i) => Math.min(5, i + 1));
                   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -155,7 +187,6 @@ export function App() {
                 onReserveClick={() => setBookingOpen(true)}
                 onCopyShareLink={handleCopyShareLink}
                 shareCopied={shareCopied}
-                onOpenSalesConsole={() => setActiveView('sales')}
                 onRetake={handleReset}
               />
             )}
@@ -170,7 +201,6 @@ export function App() {
           input={answers}
           result={result}
           onCreateLead={handleCreateLead}
-          onOpenSalesConsole={() => setActiveView('sales')}
         />
       )}
 
@@ -179,7 +209,11 @@ export function App() {
         onClose={() => setArchitectureOpen(false)}
       />
 
-      <Footer onOpenArchitecture={() => setArchitectureOpen(true)} />
+      <Footer
+        activeView={activeView}
+        onOpenStaffPortal={navigateToStaff}
+        onReturnClient={() => navigateToClient('hero')}
+      />
     </div>
   );
 }

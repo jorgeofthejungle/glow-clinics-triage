@@ -1,7 +1,6 @@
 import { ArrowLeft, ArrowRight, Check, ShieldAlert, Sparkles } from 'lucide-react';
 import {
   CONTRAINDICATION_OPTIONS,
-  QUICK_SCENARIO_PRESETS,
   WIZARD_CONCERN_OPTIONS,
   WIZARD_DOWNTIME_OPTIONS,
   WIZARD_EXPERIENCE_OPTIONS,
@@ -13,7 +12,6 @@ interface TriageWizardProps {
   currentStepIndex: number;
   answers: TriageInput;
   onUpdateAnswers: (patch: Partial<TriageInput>) => void;
-  onLoadPreset: (input: TriageInput) => void;
   onNext: () => void;
   onBack: () => void;
   onSubmit: () => void;
@@ -28,29 +26,29 @@ const STEP_META = [
   {
     id: 'downtimeTolerance',
     title: 'What is your comfort level with recovery and downtime?',
-    subtitle: 'Different clinical modalities require different healing windows.',
+    subtitle: 'Different clinical treatments have different recovery timelines.',
   },
   {
     id: 'experienceLevel',
     title: 'How experienced are you with medical aesthetic treatments?',
-    subtitle: 'Helps calibrate comfort, pacing, and practitioner education.',
+    subtitle: 'Helps us tailor comfort, pacing, and practitioner guidance.',
   },
   {
     id: 'timelineUrgency',
-    title: 'When do you need your skin to look its best?',
-    subtitle: 'Timing rules protect you from bruising or mid-onset results before events.',
+    title: 'When do you need your skin to look its absolute best?',
+    subtitle: 'Timing helps protect you from redness or settling windows before events.',
   },
   {
     id: 'contraindications',
     title: 'Quick clinical safety screening',
     subtitle:
-      'Select any that apply today so unsafe treatments are automatically filtered out.',
+      'Select any that apply today so we only recommend treatments that are safe for you.',
   },
   {
     id: 'personalNotes',
     title: 'Anything specific in your own words? (Optional)',
     subtitle:
-      'Deterministic keyword rules check for upcoming events, skin sensitivity, or safety cues.',
+      'Share any upcoming events, skin sensitivities, or specific areas you would like your clinician to know.',
   },
 ];
 
@@ -58,7 +56,6 @@ export function TriageWizard({
   currentStepIndex,
   answers,
   onUpdateAnswers,
-  onLoadPreset,
   onNext,
   onBack,
   onSubmit,
@@ -249,7 +246,7 @@ export function TriageWizard({
                   None of these apply to me
                 </span>
                 <span className="text-xs text-glow-muted">
-                  Proceed with standard clinical eligibility screening.
+                  Continue with standard treatment recommendations.
                 </span>
               </div>
               <span
@@ -300,7 +297,7 @@ export function TriageWizard({
         )}
 
         {currentStepIndex === 5 && (
-          <div className="space-y-5">
+          <div className="space-y-4">
             <div>
               <label htmlFor="personal-notes" className="sr-only">
                 Personal clinical notes
@@ -315,27 +312,11 @@ export function TriageWizard({
               />
             </div>
 
-            <div className="p-4 rounded-2xl bg-glow-bg border border-glow-border">
-              <span className="text-[11px] uppercase tracking-wider font-bold text-glow-muted block mb-2.5">
-                Quick Edge-Case Presets (Test Deterministic Safety Gates)
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                {QUICK_SCENARIO_PRESETS.map((preset) => (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => onLoadPreset(preset.input)}
-                    className="p-3 rounded-xl bg-white border border-glow-border text-left hover:border-glow-gold transition-colors"
-                  >
-                    <span className="text-xs font-semibold text-glow-charcoal block">
-                      {preset.label}
-                    </span>
-                    <span className="text-[11px] text-glow-muted block mt-1 leading-snug">
-                      {preset.description}
-                    </span>
-                  </button>
-                ))}
-              </div>
+            <div className="p-4 rounded-2xl bg-glow-bg border border-glow-border text-xs text-glow-muted space-y-1">
+              <span className="font-semibold text-glow-charcoal block">Helpful things to mention:</span>
+              <p>• Skin sensitivities or allergies (such as rosacea or dryness)</p>
+              <p>• Specific areas you care about most (forehead, eyes, jawline, texture)</p>
+              <p>• Any upcoming weddings, travel, or photo dates</p>
             </div>
           </div>
         )}
@@ -356,7 +337,7 @@ export function TriageWizard({
               onClick={onSubmit}
               className="px-6 py-3 rounded-full bg-glow-charcoal text-white text-xs sm:text-sm font-semibold hover:bg-glow-goldDark transition-all shadow-luxury hover:shadow-luxury-hover flex items-center gap-2"
             >
-              <span>Generate Deterministic Plan</span>
+              <span>View My Personalized Plan</span>
               <Sparkles className="w-4 h-4 text-glow-gold" />
             </button>
           ) : (
